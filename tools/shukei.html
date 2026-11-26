@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>babuuu. 総選挙 票の集計</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.7 "Hiragino Sans","Yu Gothic",sans-serif;background:#f3f5f7;color:#3a3f44}
+main{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;margin:0}
+.scroll{overflow-x:auto;background:#fff;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{border:1px solid #c3c9cf;padding:8px;text-align:center}
+th{background:#4A4F54;color:#fff;font-size:15px}
+td:first-child{text-align:left}
+input[type=text]{width:130px;font:inherit;text-align:right;padding:6px}
+#updated{width:180px;text-align:left}
+button{font:inherit;font-weight:700;font-size:17px;padding:12px 24px;border:0;background:#EC5586;color:#fff;cursor:pointer;margin:6px 8px 6px 0}
+button.s{background:#2E9BD0}
+textarea{width:100%;height:150px;font:14px/1.6 monospace;padding:12px}
+.err{color:#c4121d;font-weight:700;min-height:1.7em}
+label{margin-right:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>babuuu. 総選挙 票の集計</h1>
+<p>RMSのクーポン管理で、各商品の「投票ありがとうクーポン」の獲得数を入れてください。ページ用の結果データができます。このファイルは店舗ページには載せません。入力した数字はこのパソコンのブラウザに残ります。</p>
+<p>
+  <label>発表 <select id="phase"><option value="mid">中間発表</option><option value="final">最終結果</option></select></label>
+  <label>集計時点 <input type="text" id="updated" placeholder="12/14 12:00"></label>
+  <label><input type="checkbox" id="showVotes"> 票数も結果データに入れる（掲示板には順位と商品名だけが出ます）</label>
+</p>
+<div class="scroll"><table>
+  <thead><tr><th>候補</th><th>クーポン獲得数</th><th>票</th><th>順位</th></tr></thead>
+  <tbody id="body"></tbody>
+</table></div>
+<p class="err" id="err" role="alert"></p>
+<button id="calc">集計する</button><button class="s" id="copy">結果データをコピー</button>
+<p>下の文字を <b>page/result.js</b> に丸ごと貼り替えてアップロードします。</p>
+<textarea id="out" readonly aria-label="結果データ"></textarea>
+</main>
+<script src="../page/shop-data.js"></script>
+<script src="tally.js"></script>
+<script>
+(function () {
+  'use strict';
+  const KEY = 'babuuu-sosenkyo-coupons';
+  const $ = (id) => document.getElementById(id);
+
+  function loadSaved() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
+    catch (e) { $('err').textContent = '前回の入力を読み込めませんでした'; return {}; }
+  }
+  function readRows() {
+    return [...$('body').children].map((tr) => ({ no: Number(tr.dataset.no), coupons: tr.querySelector('input').value }));
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(readRows().map((r) => [r.no, r.coupons])))); }
+    catch (e) { $('err').textContent = '入力内容を保存できませんでした（集計はできます）'; }
+  }
+  function buildTable() {
+    const saved = loadSaved();
+    SHOP_DATA.candidates.forEach((c) => {
+      const tr = document.createElement('tr');
+      tr.dataset.no = c.no;
+      const label = document.createElement('td');
+      label.textContent = c.no + ' ' + c.short;
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.inputMode = 'numeric';
+      input.setAttribute('aria-label', c.short + 'のクーポン獲得数');
+      input.value = saved[c.no] || '';
+      const inputCell = document.createElement('td');
+      inputCell.append(input);
+      const votes = document.createElement('td'); votes.dataset.o = 'votes';
+      const rank = document.createElement('td'); rank.dataset.o = 'rank';
+      tr.append(label, inputCell, votes, rank);
+      $('body').append(tr);
+    });
+  }
+  function calculate() {
+    $('err').textContent = '';
+    $('out').value = '';
+    try {
+      const updated = $('updated').value.trim();
+      if (!updated) throw new Error('集計時点を入れてください');
+      const ranked = Tally.rank(readRows(), null, Tally.countCoupons);
+      ranked.forEach((r) => {
+        const tr = $('body').querySelector('[data-no="' + r.no + '"]');
+        tr.querySelector('[data-o=votes]').textContent = r.votes.toLocaleString();
+        tr.querySelector('[data-o=rank]').textContent = r.rank + '位';
+      });
+      const data = Tally.toPublic(ranked, { phase: $('phase').value, updated, showVotes: $('showVotes').checked });
+      $('out').value = 'window.VOTE_RESULT = ' + JSON.stringify(data) + ';\n';
+    } catch (e) { $('err').textContent = e.message; }
+  }
+  async function copyResult() {
+    if (!$('out').value) { $('err').textContent = '先に「集計する」を押してください'; return; }
+    try { await navigator.clipboard.writeText($('out').value); $('copy').textContent = 'コピーしました'; }
+    catch (e) { $('out').select(); $('err').textContent = '自動コピーできませんでした。選択された文字をコピーしてください'; }
+  }
+
+  buildTable();
+  $('body').addEventListener('input', save);
+  $('calc').addEventListener('click', calculate);
+  $('copy').addEventListener('click', copyResult);
+})();
+</script>
+</body>
+</html>

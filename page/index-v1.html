@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>babuuu. 推しアイテム総選挙</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+JP:wght@400..700&display=swap">
+<link rel="stylesheet" href="style-v1.css">
+</head>
+<body>
+<p class="demo" id="demo" hidden>見本データで表示しています</p>
+
+<header class="fv">
+  <img class="fv__logo" src="images/logo.png" alt="babuuu." width="893" height="220">
+  <h1 class="fv__title"><span>推しアイテム</span><span class="fv__big">総選挙</span></h1>
+  <p class="fv__lead">あなたの1票で 1位が決まる</p>
+  <div class="board" id="board" aria-label="候補の12商品"></div>
+</header>
+
+<section class="gift">
+  <p class="gift__lead">投票すると</p>
+  <p class="gift__main"><span class="off"><b id="couponYen"></b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span><span class="gift__c">クーポン</span></p>
+  <p class="gift__name">投票ありがとうクーポン</p>
+  <p class="gift__use"><span id="couponTerm"></span>に<br class="sp">店内商品で使えます</p>
+</section>
+
+<section class="term">
+  <p class="term__state" id="state"></p>
+  <p class="term__date" id="voteTerm"></p>
+</section>
+
+<main>
+  <section class="sec how">
+    <h2>投票のしかた</h2>
+    <ol class="steps">
+      <li><b>1</b><span>推しの商品を<br>えらぶ</span></li>
+      <li><b>2</b><span>「投票する」を<br>押す</span></li>
+      <li><b>3</b><span>投票ありがとう<br>クーポンを獲得</span></li>
+    </ol>
+    <p class="how__note">クーポンを獲得した数が、その商品の票数になります。<br class="pc">1商品につき1回、いくつの商品でも投票できます。</p>
+  </section>
+
+  <section class="sec cands" id="cands">
+    <h2>エントリー12商品</h2>
+    <div class="cards" id="list"></div>
+  </section>
+
+  <section class="sec tally" id="tally">
+    <h2 id="tallyTitle"></h2>
+    <p class="tally__note" id="tallyNote"></p>
+    <ol class="plates" id="plates"></ol>
+  </section>
+
+  <section class="lot" id="lot">
+    <p class="lot__kicker">お買い物で自動エントリー</p>
+    <h2 class="lot__title">エントリー商品が<br class="sp">当たるチャンス</h2>
+    <p class="lot__term" id="lotTerm"></p>
+    <p class="lot__who">babuuu.でお買い上げの方の中から</p>
+    <p class="lot__num">エントリーの12商品を<br class="sp">各<b>1</b>名様<br class="sp">合計<b id="winners"></b>名様に</p>
+    <ul class="lot__thumbs" id="lotThumbs" aria-hidden="true"></ul>
+    <p class="lot__auto">応募の手続きはいりません</p>
+    <div class="lot__nudge">
+      <p class="lot__nudge-t">お買い物のついでに<br class="sp">推しにも1票を</p>
+      <p>投票すると、年明けのお買い物に使える<br class="pc">100円OFFクーポンも受け取れます。</p>
+      <a class="lot__btn" href="#cands">エントリー商品を見る</a>
+    </div>
+  </section>
+
+  <section class="sec sched">
+    <h2>開票までの日程</h2>
+    <ol id="sched"></ol>
+  </section>
+
+  <section class="sec notes">
+    <h2>ご確認ください</h2>
+    <ul>
+      <li>投票は、投票期間中に各商品の「投票ありがとうクーポン」を獲得した数で数えます。</li>
+      <li>クーポンは1商品につきお一人様1回まで獲得できます。1回のご注文で使えるクーポンは1枚です。</li>
+      <li>抽選は投票とは別の企画です。投票しなくても、期間中にお買い上げの方は自動でエントリーされます。</li>
+      <li>途中経過は店舗が集計して更新します。リアルタイムの票数ではありません。</li>
+    </ul>
+  </section>
+</main>
+
+<a class="go" id="go" href="#cands">エントリー商品を見て投票する</a>
+
+<script src="shop-data.js"></script>
+<script src="result.js"></script>
+<script src="app-v1.js"></script>
+</body>
+</html>

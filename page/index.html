@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>babuuu. 3周年記念 推しアイテム総選挙</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+JP:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PC：左レール（タイトルとメニュー） -->
+<aside class="side side-l" aria-label="メニュー">
+  <div class="side-in">
+    <img class="side__logo" src="images/logo.png" alt="babuuu." width="893" height="220">
+    <p class="side__pre">3周年記念キャンペーン</p>
+    <p class="side__ttl"><span>推しアイテム</span><span>総選挙</span></p>
+    <p class="side__date" id="sideTerm"></p>
+    <nav class="guide">
+      <a href="#tally"><span>1</span>途中経過・結果</a>
+      <a href="#how"><span>2</span>投票のしかた</a>
+      <a href="#cands"><span>3</span>エントリー12商品</a>
+      <a href="#lot"><span>4</span>連動企画 抽選でプレゼント</a>
+      <a href="#sched"><span>5</span>日程・ご注意</a>
+    </nav>
+    <a class="side__back js-anniv" href="#">3周年記念キャンペーン会場へ</a>
+  </div>
+</aside>
+
+<!-- PC：右レール（12商品と抽選） -->
+<aside class="side side-r" aria-label="エントリー商品">
+  <div class="side-in">
+    <p class="side-r__ttl">エントリー12商品</p>
+    <ul class="mini" id="mini"></ul>
+    <a class="side-lot" href="#lot">
+      <small>さらに連動企画！</small>
+      <em>抽選でプレゼント！</em>
+      <span>12商品が各<b>1</b>名様<br>合計<b>12</b>名様に当たる</span>
+    </a>
+  </div>
+</aside>
+
+<div class="page">
+  <p class="demo" id="demo" hidden>見本データで表示しています</p>
+
+  <header class="fv">
+    <div class="flags" aria-hidden="true"></div>
+    <img class="fv__logo" src="images/logo.png" alt="babuuu." width="893" height="220">
+    <p class="fv__ribbon"><span>3さいの誕生日を迎えました</span></p>
+    <p class="fv__pre">3周年記念キャンペーン</p>
+    <h1 class="fv__title"><span>推しアイテム</span><span class="fv__big">総選挙</span></h1>
+    <p class="fv__lead">あなたの1票で 1位が決まる</p>
+    <section class="tally" id="tally" aria-labelledby="tallyTitle">
+      <div class="flapboard" id="flapboard">
+        <div class="flapboard__top">
+          <h2 class="flapboard__ttl" id="tallyTitle">途中経過</h2>
+          <p class="lamp" id="lamp">集計中</p>
+        </div>
+        <p class="flapboard__note" id="tallyNote"></p>
+        <p class="flapboard__head"><span>順位</span><span>No.</span><span>商品</span></p>
+        <ol class="flapboard__rows" id="flaprows"></ol>
+        <p class="flapboard__more" id="tallyMore"></p>
+      </div>
+    </section>
+    <p class="fv__coupon" id="fvCoupon"></p>
+  </header>
+
+  <section class="term">
+    <p class="term__state" id="state"></p>
+    <p class="term__date" id="voteTerm"></p>
+  </section>
+
+  <main>
+    <section class="sec how" id="how">
+      <h2>投票のしかた</h2>
+      <ol class="steps">
+        <li><b>1</b><span>推しの商品をえらぶ</span></li>
+        <li><b>2</b><span>「この商品に投票」を押す</span></li>
+        <li><b>3</b><span>開いたページでクーポンを獲得すると投票完了</span></li>
+      </ol>
+      <p class="how__note" id="howNote"></p>
+    </section>
+
+    <section class="sec cands" id="cands">
+      <h2>エントリー12商品</h2>
+      <p class="sec__lead">気になる商品は「詳しく見る」で紹介をチェック</p>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="lot" id="lot">
+      <div class="lot__in">
+        <p class="lot__kicker"><span>さらに連動企画！</span></p>
+        <h2 class="lot__title"><span class="lot__s">エントリー商品が当たる</span><span class="lot__big">抽選で</span><span class="lot__big lot__big--p">プレゼント！</span></h2>
+        <p class="lot__num">12商品を各<b>1</b>名様<br>合計<b class="lot__n12" id="winners"></b>名様に</p>
+        <ul class="lot__thumbs" id="lotThumbs" aria-hidden="true"></ul>
+        <div class="lot__card">
+          <p class="lot__who">期間中にbabuuu.で<br>お買い上げの方は自動でエントリー</p>
+          <p class="lot__term" id="lotTerm"></p>
+          <p class="lot__auto">応募の手続きはいりません</p>
+        </div>
+        <div class="lot__nudge">
+          <p class="lot__nudge-t">お買い物のついでに<br>推しにも1票を</p>
+          <a class="lot__btn" href="#cands">エントリー商品を見る</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec back js-anniv-wrap">
+      <p>babuuu.の3さいの誕生日を記念して<br>ほかにもキャンペーンを開催中です</p>
+      <a class="back__btn js-anniv" href="#">3周年記念キャンペーン会場へ</a>
+    </section>
+
+    <section class="sec sched" id="sched">
+      <h2>日程</h2>
+      <ol id="schedList"></ol>
+      <h3>ご確認ください</h3>
+      <ul class="notes">
+        <li>投票は、投票期間中に各商品の「投票ありがとうクーポン」を獲得した数で数えます。</li>
+        <li>クーポンは1商品につきお一人様1回まで獲得できます。いくつの商品にも投票できます。</li>
+        <li>獲得したクーポンは、店内の商品にご利用いただけます。1回のご注文で使えるクーポンは1枚です。</li>
+        <li>抽選は投票とは別の企画です。投票しなくても、期間中にお買い上げの方は自動でエントリーされます。</li>
+        <li>途中経過は店舗が集計して更新します。リアルタイムの順位ではありません。</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<a class="go" id="go" href="#cands">エントリー商品を見て投票する</a>
+
+<dialog class="detail" id="detail" aria-labelledby="detailName">
+  <button class="detail__close" id="detailClose" type="button" aria-label="閉じる"></button>
+  <div class="detail__body" id="detailBody"></div>
+</dialog>
+
+<script src="shop-data.js"></script>
+<script src="result.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
