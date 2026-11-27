@@ -29,7 +29,7 @@
   /* スクロールで少しずつ登場（カードは少しずつずらす） */
   if (reduce || !('IntersectionObserver' in window)) return;
   const start = () => {
-    const targets = document.querySelectorAll('.steps li, .card, .lot__num, .lot__card, .lot__nudge, .back__btn');
+    const targets = document.querySelectorAll('.cands__head, .steps li, .card, .lot__num, .lot__card, .lot__nudge, .back__btn');
     if (!targets.length) return;
     document.documentElement.classList.add('js-rv');
     const io = new IntersectionObserver((entries) => entries.forEach((en) => {
