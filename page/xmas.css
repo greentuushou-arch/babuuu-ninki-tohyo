@@ -190,3 +190,10 @@
 /* 文字の影・縁取りはなし。!は半角で字間をそろえる */
 .cands__big{text-shadow:none}
 .cands__ex{margin-left:.04em;font-family:var(--num)}
+
+/* 抽選：お買い上げで当たることを大きく */
+.lot__who{font-size:20px;line-height:1.5}
+.lot__hit{display:block;margin-top:6px;font-size:44px;font-weight:900;color:var(--gold);letter-spacing:.06em}
+.lot__nudge-t{line-height:1.6}
+@media(max-width:560px){.lot__who{font-size:17px}.lot__hit{font-size:36px}}
+.nw{display:inline-block;white-space:nowrap}
