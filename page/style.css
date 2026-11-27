@@ -221,7 +221,7 @@ html.is-modal{overflow:hidden}
 /* ===== PC：両脇レール ===== */
 .side{display:none}
 @media(min-width:1180px){
-  body{background:radial-gradient(circle,rgba(236,85,134,.28) 0 2px,transparent 2.6px) 0 0/28px 28px,radial-gradient(circle,rgba(46,155,208,.25) 0 2px,transparent 2.6px) 14px 14px/28px 28px,var(--yellow-l)}
+  body{background:var(--yellow-l)}
   .page{position:relative;z-index:3;box-shadow:0 0 0 6px #fff,0 0 30px rgba(74,79,84,.18)}
   .go{display:none}
   .page{padding-bottom:0}
