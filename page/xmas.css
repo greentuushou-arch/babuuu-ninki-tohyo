@@ -146,3 +146,6 @@
   .guest--1{top:66px;width:58px}
   .guest--2{top:58px;width:58px}
 }
+
+/* PCの両脇はネイビー（雪はそのまま） */
+@media(min-width:1180px){body{background:#1B2A4A}}
