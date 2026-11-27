@@ -186,3 +186,7 @@
   .cands__sub{font-size:17px}
   .cands__q{font-size:18px;padding:9px 18px}
 }
+
+/* 文字の影・縁取りはなし。!は半角で字間をそろえる */
+.cands__big{text-shadow:none}
+.cands__ex{margin-left:.04em;font-family:var(--num)}
