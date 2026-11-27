@@ -127,11 +127,11 @@ h2{font-weight:600;font-size:32px;line-height:1.4;letter-spacing:.1em}
 .back__btn:hover,.back__btn:focus-visible{background:#30353A}
 
 .sched ol{list-style:none;padding:0;margin:18px auto 0;border-top:2px solid var(--ink)}
-.sched li{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;padding:10px 0;border-bottom:1px solid #cfd5d8;font-weight:600;font-size:17px;line-height:1.4}
-.sched li b{font:500 28px/1.25 var(--num);letter-spacing:.02em}
+.sched ol li{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;padding:10px 0;border-bottom:1px solid #cfd5d8;font-weight:600;font-size:17px;line-height:1.4}
+.sched ol li b{font:500 28px/1.25 var(--num);letter-spacing:.02em}
 .sched h3{font-weight:600;font-size:22px;margin-top:40px}
 .notes{list-style:none;padding:0;margin-top:8px;font-size:15px;line-height:1.75}
-.notes li+li{margin-top:8px}
+.notes li{padding:12px 4px;border-bottom:1px solid #cfd5d8}
 
 .go{position:fixed;z-index:9;left:0;right:0;bottom:0;background:var(--pink-d);color:#fff;text-decoration:none;font-weight:600;font-size:18px;line-height:58px;letter-spacing:.08em}
 .go:focus-visible,.vote:focus-visible,.more:focus-visible,.lot__btn:focus-visible,.back__btn:focus-visible{outline:3px solid var(--blue-d);outline-offset:2px}
@@ -213,7 +213,7 @@ html.is-modal{overflow:hidden}
   .lot__term b{font-size:27px}
   .lot__auto{font-size:15px}
   .lot__nudge-t{font-size:18px}
-  .sched li{font-size:15px}.sched li b{font-size:23px}
+  .sched ol li{font-size:15px}.sched ol li b{font-size:23px}
   .detail__body{padding:18px 14px 20px}
   .detail__name{font-size:19px}
 }
