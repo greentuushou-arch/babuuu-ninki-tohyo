@@ -149,3 +149,11 @@
 
 /* PCの両脇はネイビー（雪はそのまま） */
 @media(min-width:1180px){body{background:#1B2A4A}}
+
+/* FV：総選挙をメインに（リボン・動物は外した） */
+.fv__pre{margin-top:22px;font-size:17px;letter-spacing:.2em}
+/* 両脇の雪：小さく・まばらに・ゆっくり（上品に） */
+@media(min-width:1180px){
+  body::before{background-image:radial-gradient(circle,rgba(255,255,255,.75) 0 1.6px,transparent 2.4px),radial-gradient(circle,rgba(255,255,255,.5) 0 1.2px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.65) 0 2.2px,transparent 3px);background-size:240px 260px,170px 190px,330px 380px;background-position:30px 0,120px 70px,200px 160px;animation:snowA 46s linear infinite}
+  body::after{background-image:radial-gradient(circle,rgba(255,255,255,.35) 0 1px,transparent 1.8px);background-size:120px 140px;background-position:60px 30px;animation:snowB 70s linear infinite}
+}
