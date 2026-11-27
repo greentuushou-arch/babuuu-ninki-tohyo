@@ -7,8 +7,8 @@
   const BOARD_ROWS = 5;
   const FLAG_COUNT = 22;
   /* 候補ごとの色 [濃い色, 写真の下地, 文字用]（babuuu.の黄/ピンク/青を順番に） */
-  const COLORS = [['#EC5586', '#FFE4EC', '#C9406A'], ['#2E9BD0', '#DDF0F9', '#1F7CAB'], ['#E8A800', '#FFF2C7', '#9A7000']];
-  const FLAG_COLORS = ['#FFCB2E', '#FF6B97', '#6FC0E4', '#FFFFFF'];
+  const COLORS = [['#C8102E', '#FBE4E6', '#9E0C24'], ['#1E6B4F', '#E2F0E8', '#16523C'], ['#B88A2C', '#F7E8C4', '#8A6618']]; // クリスマスカラー（赤・緑・金）
+  const FLAG_COLORS = ['#C8102E', '#E3B04B', '#1E6B4F', '#FFF7E6'];
   const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (id) => document.getElementById(id);
 
