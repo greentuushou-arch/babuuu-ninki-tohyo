@@ -260,7 +260,7 @@
     $('tallyNote').textContent = top.length ? result.updated + ' 時点の順位' : '途中経過は お楽しみに';
     $('tallyMore').textContent = result.phase === 'final'
       ? 'たくさんの投票ありがとうございました'
-      : (top.length ? '5位まで発表 ' : '第1回の発表は ' + dateText(shop.vote.firstUpdate) + ' ') + shop.vote.updateNote;
+      : (top.length ? '5位まで発表 ' : '') + shop.vote.updateNote;
     const rows = buildRows();
     const spinNames = shop.candidates.map((c) => c.short);
     const spinNos = shop.candidates.map((c) => String(c.no));
@@ -293,7 +293,6 @@
   function renderSchedule() {
     const steps = [
       ['投票スタート', shop.vote.start],
-      ['第1回 途中経過', shop.vote.firstUpdate],
       ['投票しめきり', shop.vote.end],
       ['結果発表', shop.vote.finalDate],
       ['クーポンが使える', shop.coupon.start]
