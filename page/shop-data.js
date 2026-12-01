@@ -2,7 +2,7 @@
 window.SHOP_DATA = {
   demo: true, // 本番は false（「見本データ」の帯と確認用の切り替えが消える）
   shopName: 'babuuu.',
-  anniversaryUrl: '', // 【仮】3周年記念キャンペーン会場のURL。空なら戻るボタンを出さない(見本では表示)
+  anniversaryUrl: 'https://www.rakuten.ne.jp/gold/babuuu/c/babykids/babuuu-3rd/', // 3周年記念キャンペーン会場
   vote: {
     start: '2026-12-03T00:00:00+09:00', // 投票期間(ページに出す日付)
     openFrom: '2026-12-01T00:00:00+09:00', // 投票ボタンが押せるようになる日時(表示より前倒し)
