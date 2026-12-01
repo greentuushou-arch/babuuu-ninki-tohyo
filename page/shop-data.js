@@ -10,14 +10,12 @@ window.SHOP_DATA = {
     firstUpdate: '2026-12-07T12:00:00+09:00', // 【仮】最初の途中経過
     finalDate: '2026-12-26T12:00:00+09:00' // 【仮】結果発表
   },
-  coupon: { yen: 100, start: '2027-01-01T00:00:00+09:00', end: '2027-01-05T23:59:59+09:00' },
+  coupon: { yen: 111, start: '2027-01-01T00:00:00+09:00', end: '2027-01-05T23:59:59+09:00' },
   lottery: { start: '2026-12-03T00:00:00+09:00', end: '2026-12-25T23:59:59+09:00', winners: 12 },
   /* short=掲示板と結果に出す短い名前(8文字くらいまで) name=商品名 catch=ひとこと(16文字くらいまで)
      text=詳しく見るの紹介文 points=おすすめポイント(3つ程度) imgs=正方形の写真(1枚目がカード、2枚目以降は詳しく見るで表示)
      couponUrl=その商品の「投票ありがとうクーポン」獲得URL itemUrl=商品ページ */
-  // 価格は11/27時点の楽天の商品ページ(税込)。couponUrl=投票ありがとうクーポンのURL(【仮】未設定)
-  // 価格は11/27時点の楽天の商品ページ(税込)。couponUrl=投票ありがとうクーポンのURL(【仮】未設定)
-  // 価格は11/27時点の楽天の商品ページ(税込)。couponUrl=投票ありがとうクーポンのURL(【仮】未設定)
+  // 価格は11/27時点の楽天の商品ページ(税込)。couponUrl=投票ありがとうクーポン(111円OFF)の直接獲得URL【A】〜【L】=No.1〜12
   candidates: [
     {
       "no": 1,
@@ -34,7 +32,7 @@ window.SHOP_DATA = {
       "imgs": [
         "images/c/c01.jpg"
       ],
-      "couponUrl": "",
+      "couponUrl": "https://coupon.rakuten.co.jp/getCoupon?getkey=SjVCWS1aRkk5LTlRRkgtVEdKQw--&rt=&rd=https://search.rakuten.co.jp/search/mall/%E3%83%99%E3%83%93%E3%83%BC%E7%94%A8%E5%93%81/%3Fl-id=shoptop_shopmenu_search_bar%26sid=422856",
       "itemUrl": "https://item.rakuten.co.jp/babuuu/bgoods-00021/"
     },
     {
@@ -52,7 +50,7 @@ window.SHOP_DATA = {
       "imgs": [
         "images/c/c02.jpg"
       ],
-      "couponUrl": "",
+      "couponUrl": "https://coupon.rakuten.co.jp/getCoupon?getkey=QUpBRC1PQ0JGLVdSWlItS0VTUA--&rt=&rd=https://search.rakuten.co.jp/search/mall/%E3%83%99%E3%83%93%E3%83%BC%E7%94%A8%E5%93%81/%3Fl-id=shoptop_shopmenu_search_bar%26sid=422856",
       "itemUrl": "https://item.rakuten.co.jp/babuuu/bgoods-00262/"
     },
     {
@@ -70,7 +68,7 @@ window.SHOP_DATA = {
       "imgs": [
         "images/c/c03.jpg"
       ],
-      "couponUrl": "",
+      "couponUrl": "https://coupon.rakuten.co.jp/getCoupon?getkey=VzgzMy1XREFHLVpBRzQtWUpUWA--&rt=&rd=https://search.rakuten.co.jp/search/mall/%E3%83%99%E3%83%93%E3%83%BC%E7%94%A8%E5%93%81/%3Fl-id=shoptop_shopmenu_search_bar%26sid=422856",
       "itemUrl": "https://item.rakuten.co.jp/babuuu/bgoods-00437/"
     },
     {
@@ -88,7 +86,7 @@ window.SHOP_DATA = {
       "imgs": [
         "images/c/c04.jpg"
       ],
-      "couponUrl": "",
+      "couponUrl": "https://coupon.rakuten.co.jp/getCoupon?getkey=S0VMTC1SVkxILVdFWEUtVkVXVQ--&rt=&rd=https://search.rakuten.co.jp/search/mall/%E3%83%99%E3%83%93%E3%83%BC%E7%94%A8%E5%93%81/%3Fl-id=shoptop_shopmenu_search_bar%26sid=422856",
       "itemUrl": "https://item.rakuten.co.jp/babuuu/bgoods-00328/"
     },
     {
@@ -106,7 +104,7 @@ window.SHOP_DATA = {
       "imgs": [
         "images/c/c05.jpg"
       ],
-      "couponUrl": "",
+      "couponUrl": "https://coupon.rakuten.co.jp/getCoupon?getkey=RkZSMi1QRUpELUJGVFUtR1k1Qg--&rt=&rd=https://search.rakuten.co.jp/search/mall/%E3%83%99%E3%83%93%E3%83%BC%E7%94%A8%E5%93%81/%3Fl-id=shoptop_shopmenu_search_bar%26sid=422856",
       "itemUrl": "https://item.rakuten.co.jp/babuuu/bgoods-00388/"
     },
     {
@@ -124,7 +122,7 @@ window.SHOP_DATA = {
       "imgs": [
         "images/c/c06.jpg"
       ],
-      "couponUrl": "",
+      "couponUrl": "https://coupon.rakuten.co.jp/getCoupon?getkey=QlBSUy1NNU5VLU5GRUktRktNQg--&rt=&rd=https://search.rakuten.co.jp/search/mall/%E3%83%99%E3%83%93%E3%83%BC%E7%94%A8%E5%93%81/%3Fl-id=shoptop_shopmenu_search_bar%26sid=422856",
       "itemUrl": "https://item.rakuten.co.jp/babuuu/bgoods-00469/"
     },
     {
@@ -142,7 +140,7 @@ window.SHOP_DATA = {
       "imgs": [
         "images/c/c07.jpg"
       ],
-      "couponUrl": "",
+      "couponUrl": "https://coupon.rakuten.co.jp/getCoupon?getkey=SFg3WC1RMERRLThTRkwtSERSRw--&rt=&rd=https://search.rakuten.co.jp/search/mall/%E3%83%99%E3%83%93%E3%83%BC%E7%94%A8%E5%93%81/%3Fl-id=shoptop_shopmenu_search_bar%26sid=422856",
       "itemUrl": "https://item.rakuten.co.jp/babuuu/bgoods-00269/"
     },
     {
@@ -160,7 +158,7 @@ window.SHOP_DATA = {
       "imgs": [
         "images/c/c08.jpg"
       ],
-      "couponUrl": "",
+      "couponUrl": "https://coupon.rakuten.co.jp/getCoupon?getkey=RE1MUC1ZNENZLUdKSFItVFBMQg--&rt=&rd=https://search.rakuten.co.jp/search/mall/%E3%83%99%E3%83%93%E3%83%BC%E7%94%A8%E5%93%81/%3Fl-id=shoptop_shopmenu_search_bar%26sid=422856",
       "itemUrl": "https://item.rakuten.co.jp/babuuu/bgoods-00326/"
     },
     {
@@ -178,7 +176,7 @@ window.SHOP_DATA = {
       "imgs": [
         "images/c/c09.jpg"
       ],
-      "couponUrl": "",
+      "couponUrl": "https://coupon.rakuten.co.jp/getCoupon?getkey=Qk1QRy1aUENQLUFLRVEtTjdXMQ--&rt=&rd=https://search.rakuten.co.jp/search/mall/%E3%83%99%E3%83%93%E3%83%BC%E7%94%A8%E5%93%81/%3Fl-id=shoptop_shopmenu_search_bar%26sid=422856",
       "itemUrl": "https://item.rakuten.co.jp/babuuu/bgoods-00460/"
     },
     {
@@ -196,7 +194,7 @@ window.SHOP_DATA = {
       "imgs": [
         "images/c/c10.jpg"
       ],
-      "couponUrl": "",
+      "couponUrl": "https://coupon.rakuten.co.jp/getCoupon?getkey=UUhKTS1TVlFCLVhBUE4tVzlJVg--&rt=&rd=https://search.rakuten.co.jp/search/mall/%E3%83%99%E3%83%93%E3%83%BC%E7%94%A8%E5%93%81/%3Fl-id=shoptop_shopmenu_search_bar%26sid=422856",
       "itemUrl": "https://item.rakuten.co.jp/babuuu/bgoods-00320/"
     },
     {
@@ -214,7 +212,7 @@ window.SHOP_DATA = {
       "imgs": [
         "images/c/c11.jpg"
       ],
-      "couponUrl": "",
+      "couponUrl": "https://coupon.rakuten.co.jp/getCoupon?getkey=UjRYRC1MUFJOLUZLS1QtNjNBRg--&rt=&rd=https://search.rakuten.co.jp/search/mall/%E3%83%99%E3%83%93%E3%83%BC%E7%94%A8%E5%93%81/%3Fl-id=shoptop_shopmenu_search_bar%26sid=422856",
       "itemUrl": "https://item.rakuten.co.jp/babuuu/bgoods-00316/"
     },
     {
@@ -232,7 +230,7 @@ window.SHOP_DATA = {
       "imgs": [
         "images/c/c12.jpg"
       ],
-      "couponUrl": "",
+      "couponUrl": "https://coupon.rakuten.co.jp/getCoupon?getkey=SlRCNS1SQ0xWLTFDSUotWVpDUg--&rt=&rd=https://search.rakuten.co.jp/search/mall/%E3%83%99%E3%83%93%E3%83%BC%E7%94%A8%E5%93%81/%3Fl-id=shoptop_shopmenu_search_bar%26sid=422856",
       "itemUrl": "https://item.rakuten.co.jp/babuuu/bgoods-00120/"
     }
   ]
