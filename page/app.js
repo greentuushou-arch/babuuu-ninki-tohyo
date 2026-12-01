@@ -122,6 +122,7 @@
     const name = el('p', 'detail__name', c.name);
     name.id = 'detailName';
     body.replaceChildren(detailPhotos(c), el('p', 'detail__no', 'No.' + c.no), name);
+    if (c.color) body.append(el('p', 'detail__color', 'カラー：' + c.color));
     if (c.price) body.append(add(el('p', 'detail__price'), el('b', '', c.price.toLocaleString()), '円(税込)'));
     body.append(el('p', 'detail__text', c.text));
     const points = el('ul', 'detail__points');
@@ -187,7 +188,9 @@
       const more = el('button', 'more', '詳しく見る');
       more.type = 'button';
       more.addEventListener('click', () => openDetail(c.no, state));
-      add(card, photo, el('p', 'card__short', c.short), el('p', 'card__catch', c.catch), more, voteButton(c, state));
+      add(card, photo, el('p', 'card__short', c.short));
+      if (c.color) card.append(el('p', 'card__color', c.color));
+      add(card, el('p', 'card__catch', c.catch), more, voteButton(c, state));
       $('cards').append(card);
     });
   }
