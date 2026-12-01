@@ -69,7 +69,7 @@
     if (result.phase === 'final') return STATES.final;
     if (shop.demo && STATES[query.get('state')]) return STATES[query.get('state')];
     const now = Date.now();
-    if (now < new Date(shop.vote.start)) return STATES.before;
+    if (now < new Date(shop.vote.openFrom || shop.vote.start)) return STATES.before;
     return now <= new Date(shop.vote.end) ? STATES.open : STATES.closed;
   }
 
@@ -297,10 +297,9 @@
     const steps = [
       ['投票スタート', shop.vote.start],
       ['投票しめきり', shop.vote.end],
-      ['結果発表', shop.vote.finalDate],
-      ['クーポンが使える', shop.coupon.start]
+      ['結果発表', shop.vote.finalDate, 'ごろ']
     ];
-    steps.forEach(([label, iso]) => $('schedList').append(add(el('li'), el('span', '', label), dateNode(iso))));
+    steps.forEach(([label, iso, tail]) => $('schedList').append(add(el('li'), el('span', '', label), dateNode(iso, tail))));
   }
 
   const result = demoResult() || window.VOTE_RESULT;
