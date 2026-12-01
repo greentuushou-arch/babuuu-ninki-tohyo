@@ -51,7 +51,7 @@
   function rangeNode(target, start, end) { add(target, dateNode(start, '〜'), ' ', dateNode(end)); }
 
   const STATES = {
-    before: { label: '12月3日から投票スタート', btn: 'まもなく投票開始', go: 'エントリー商品を見る', to: '#cands', open: false },
+    before: { label: 'まもなく投票スタート', btn: 'まもなく投票開始', go: 'エントリー商品を見る', to: '#cands', open: false },
     open: { label: '投票受付中', btn: 'この商品に投票', go: 'エントリー商品を見て投票する', to: '#cands', open: true },
     closed: { label: '投票は終了しました', btn: '投票は終了しました', go: '途中経過を見る', to: '#tally', open: false },
     final: { label: '結果を発表しました', btn: '投票は終了しました', go: '結果を見る', to: '#tally', open: false }
