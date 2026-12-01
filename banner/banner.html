@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>誘導バナー｜babuuu. 推しアイテム総選挙</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+<!-- 使い方: banner.html?s=900|311|1200 → sh banner/export.sh で書き出し。ページ(総選挙)と同じ赤×ガーランド・文字の影/縁取りなし -->
+<style>
+:root{--red:#C8102E;--green:#1E6B4F;--gold:#E3B04B;--cream:#FFF7E6;--ink:#4A4F54;--sans:"Noto Sans JP",sans-serif;--num:"Jost",sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--red)}
+.bn{position:relative;overflow:hidden;color:#fff;font-family:var(--sans);background:var(--red)}
+.bn::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.2) 0 3px,transparent 4px),radial-gradient(circle,rgba(255,255,255,.12) 0 2px,transparent 3px);background-size:90px 90px,60px 70px;background-position:10px 20px,40px 50px}
+/* ガーランド */
+.flags{position:absolute;left:-10px;right:-10px;top:0;display:flex;justify-content:space-between;border-top:4px solid var(--gold);z-index:2}
+.flags i{display:block;clip-path:polygon(0 0,100% 0,50% 100%)}
+/* 文字 */
+.logo{display:inline-block;background:var(--cream);border-radius:999px}
+.logo img{display:block;height:auto}
+.pre{font-weight:900;color:var(--gold);letter-spacing:.14em;white-space:nowrap}
+.t1{font-weight:900;letter-spacing:.1em;line-height:1.1;white-space:nowrap}
+.t2{display:inline-block;font-weight:900;line-height:1.05;letter-spacing:.12em;white-space:nowrap;background:linear-gradient(transparent 64%,var(--green) 64% 94%,transparent 94%)}
+.date{display:flex;align-items:baseline;white-space:nowrap;font-family:var(--num);font-weight:600;line-height:1}
+.date small{font-family:var(--sans);font-weight:900;font-size:.42em;margin:0 .14em}
+.date i{font-style:normal;margin:0 .16em;color:var(--gold)}
+.chips{display:flex;gap:12px}
+.chip{display:inline-flex;align-items:center;background:var(--cream);color:var(--ink);border-radius:999px;font-weight:900;white-space:nowrap;line-height:1.2}
+.chip b{font-family:var(--num);font-weight:700;color:var(--red);margin:0 .06em;font-size:1.3em;line-height:1}
+.chip--g{background:var(--gold);color:var(--ink)}
+/* 商品写真 */
+.grid{position:absolute;display:grid;z-index:1}
+.grid span{display:block;background:#fff;border-radius:16px;overflow:hidden}
+.grid img{display:block;width:100%;height:100%;object-fit:contain}
+
+/* ===== 1600x900 ===== */
+.s900{width:1600px;height:900px}
+.s900 .flags i{width:46px;height:54px}
+.s900 .txt{position:absolute;left:70px;top:110px}
+.s900 .logo{padding:12px 28px}.s900 .logo img{width:210px}
+.s900 .pre{margin-top:22px;font-size:34px}
+.s900 .t1{margin-top:14px;font-size:76px}
+.s900 .t2{margin-top:6px;font-size:168px}
+.s900 .date{margin-top:28px;font-size:84px}
+.s900 .chips{flex-direction:column;align-items:flex-start;margin-top:26px}
+.s900 .chip{font-size:34px;padding:10px 30px}
+.s900 .grid{right:60px;top:96px;width:660px;grid-template-columns:repeat(3,1fr);gap:14px}
+.s900 .grid span{height:166px}
+
+/* ===== 1600x311 ===== */
+.s311{width:1600px;height:311px}
+.s311 .flags i{width:30px;height:36px}
+.s311 .txt{position:absolute;left:50px;top:50px}
+.s311 .logo{padding:6px 16px}.s311 .logo img{width:118px}
+.s311 .pre{display:inline-block;margin-left:14px;font-size:24px;vertical-align:middle}
+.s311 .t1{margin-top:10px;font-size:44px}
+.s311 .t2{font-size:110px}
+.s311 .mid{position:absolute;left:560px;top:60px}
+.s311 .date{font-size:60px}
+.s311 .chips{flex-direction:column;align-items:flex-start;gap:8px;margin-top:16px}
+.s311 .chip{font-size:24px;padding:6px 20px}
+.s311 .grid{right:44px;top:54px;width:480px;grid-template-columns:repeat(4,1fr);gap:10px}
+.s311 .grid span{height:112px;border-radius:12px}
+.s311 .grid span:nth-child(n+9){display:none}
+
+/* ===== 1200x1200 ===== */
+.s1200{width:1200px;height:1200px}
+.s1200 .flags i{width:42px;height:50px}
+.s1200 .txt{position:absolute;left:0;right:0;top:96px;text-align:center}
+.s1200 .logo{padding:12px 28px}.s1200 .logo img{width:200px}
+.s1200 .pre{margin-top:18px;font-size:34px}
+.s1200 .t1{margin-top:10px;font-size:72px}
+.s1200 .t2{margin-top:4px;font-size:170px}
+.s1200 .grid{left:60px;right:60px;top:610px;grid-template-columns:repeat(6,1fr);gap:12px}
+.s1200 .grid span{height:166px}
+.s1200 .bottom{position:absolute;left:0;right:0;bottom:62px;text-align:center}
+.s1200 .date{justify-content:center;font-size:96px}
+.s1200 .chips{justify-content:center;margin-top:22px}
+.s1200 .chip{font-size:30px;padding:10px 26px}
+</style>
+</head>
+<body>
+<div class="bn" id="bn">
+  <div class="flags" id="flags"></div>
+  <div class="txt">
+    <span class="logo"><img src="../page/images/logo.png" alt="babuuu."></span>
+    <p class="pre">3周年パーティー企画</p>
+    <p class="t1">推しアイテム</p>
+    <p class="t2">総選挙</p>
+    <div class="slot900"></div>
+  </div>
+  <div class="mid"></div>
+  <div class="grid" id="grid"></div>
+  <div class="bottom"></div>
+</div>
+<template id="dateTpl"><p class="date">12.3<small>木</small><i>–</i>12.25<small>金</small></p></template>
+<template id="chipTpl"><div class="chips"><span class="chip">投票で次回使えるクーポンGET</span><span class="chip chip--g">抽選で<b>12</b>名様に当たる</span></div></template>
+<script>
+(function () {
+  'use strict';
+  const s = new URLSearchParams(location.search).get('s') || '900';
+  const bn = document.getElementById('bn');
+  bn.className = 'bn s' + s;
+  const slot = s === '311' ? '.mid' : s === '1200' ? '.bottom' : '.slot900';
+  bn.querySelector(slot).append(document.getElementById('dateTpl').content.cloneNode(true), document.getElementById('chipTpl').content.cloneNode(true));
+  // 1200は抽選チップを1行に収めるため文言を短く
+  // ガーランド（赤・金・緑・生成り）
+  const colors = ['#E3B04B', '#1E6B4F', '#FFF7E6', '#9E0C24'];
+  const count = { '900': 30, '311': 46, '1200': 24 }[s];
+  for (let i = 0; i < count; i++) {
+    const f = document.createElement('i');
+    f.style.background = colors[i % colors.length];
+    document.getElementById('flags').append(f);
+  }
+  // 商品写真12枚
+  for (let i = 1; i <= 12; i++) {
+    const box = document.createElement('span');
+    const img = document.createElement('img');
+    img.src = '../page/images/c/c' + String(i).padStart(2, '0') + '.jpg';
+    img.alt = '';
+    box.append(img);
+    document.getElementById('grid').append(box);
+  }
+})();
+</script>
+</body>
+</html>
