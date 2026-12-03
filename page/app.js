@@ -39,11 +39,11 @@
   /* 商品名の先頭にブランド名が付いていたら外す（ブランド名は別の行に出す） */
   const itemName = (c) => (c.brand && c.name.startsWith(c.brand) ? c.name.slice(c.brand.length).trim() : c.name);
 
-  /* 日本時間で読む。0:00と23:59は日付だけ見せる */
+  /* 日本時間で読む。0:00は日付だけ見せる(開始が20:00なので、しめきりの23:59は出す) */
   function jst(iso) {
     const d = new Date(new Date(iso).getTime() + JST_OFFSET_MS);
     const hm = d.getUTCHours() + ':' + String(d.getUTCMinutes()).padStart(2, '0');
-    return { md: (d.getUTCMonth() + 1) + '/' + d.getUTCDate(), week: WEEK[d.getUTCDay()], hm: hm === '0:00' || hm === '23:59' ? '' : hm };
+    return { md: (d.getUTCMonth() + 1) + '/' + d.getUTCDate(), week: WEEK[d.getUTCDay()], hm: hm === '0:00' ? '' : hm };
   }
   function dateText(iso) { const d = jst(iso); return d.md + '(' + d.week + ')' + (d.hm ? ' ' + d.hm : ''); }
   function dateNode(iso, tail) {
@@ -301,7 +301,7 @@
     const steps = [
       ['投票スタート', shop.vote.start],
       ['投票しめきり', shop.vote.end],
-      ['結果発表', shop.vote.finalDate]
+      ['結果発表', shop.vote.finalDate, 'ごろ']
     ];
     steps.forEach(([label, iso, tail]) => $('schedList').append(add(el('li'), el('span', '', label), dateNode(iso, tail))));
   }
