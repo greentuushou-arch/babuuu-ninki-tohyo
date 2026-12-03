@@ -36,6 +36,8 @@
     return img;
   }
   const byNo = (no) => shop.candidates.find((c) => c.no === no);
+  /* 商品名の先頭にブランド名が付いていたら外す（ブランド名は別の行に出す） */
+  const itemName = (c) => (c.brand && c.name.startsWith(c.brand) ? c.name.slice(c.brand.length).trim() : c.name);
 
   /* 日本時間で読む。0:00と23:59は日付だけ見せる */
   function jst(iso) {
@@ -119,9 +121,10 @@
     if (typeof dialog.showModal !== 'function') { location.hash = 'cand-' + no; return; }
     const body = $('detailBody');
     tint(body, c.no);
-    const name = el('p', 'detail__name', c.name);
+    const name = el('p', 'detail__name', itemName(c));
     name.id = 'detailName';
-    body.replaceChildren(detailPhotos(c), el('p', 'detail__no', 'No.' + c.no), name);
+    const head = add(el('p', 'detail__no'), 'No.' + c.no, el('span', 'detail__brand', c.brand || ''));
+    body.replaceChildren(detailPhotos(c), head, name);
     if (c.color) body.append(el('p', 'detail__color', 'カラー：' + c.color));
     if (c.price) body.append(add(el('p', 'detail__price'), el('b', '', c.price.toLocaleString()), '円(税込)'));
     body.append(el('p', 'detail__text', c.text));
@@ -151,7 +154,7 @@
     rangeNode($('sideTerm'), shop.vote.start, shop.vote.end);
     $('go').textContent = state.go;
     $('go').href = state.to;
-    const couponNote = '投票すると、' + jst(shop.coupon.start).md + '〜' + jst(shop.coupon.end).md + 'に店内で使えるクーポンを獲得できます';
+    const couponNote = '投票すると' + jst(shop.coupon.start).md + '〜' + jst(shop.coupon.end).md + 'に店内で使えるクーポンを獲得できます';
     $('fvCoupon').textContent = couponNote;
     $('howNote').textContent = couponNote + '。';
     const flags = document.querySelector('.flags');
@@ -171,7 +174,7 @@
       const mini = tint(el('button'), c.no);
       mini.type = 'button';
       mini.setAttribute('aria-label', 'No.' + c.no + ' ' + c.short + ' を詳しく見る');
-      add(mini, picture(c, 0, ''), el('b', '', c.no));
+      add(mini, add(el('span', 'mini__img'), picture(c, 0, '')), el('b', '', c.no));
       mini.addEventListener('click', () => openDetail(c.no, state));
       $('mini').append(add(el('li'), mini));
     });
@@ -181,16 +184,17 @@
     shop.candidates.forEach((c) => {
       const card = tint(el('article', 'card'), c.no);
       card.id = 'cand-' + c.no;
-      const photo = add(el('button', 'card__img'), picture(c, 0, c.name), el('span', 'card__no', c.no));
+      const photo = add(el('button', 'card__img'), picture(c, 0, c.name));
       photo.type = 'button';
       photo.setAttribute('aria-label', c.short + ' を詳しく見る');
       photo.addEventListener('click', () => openDetail(c.no, state));
       const more = el('button', 'more', '詳しく見る');
       more.type = 'button';
       more.addEventListener('click', () => openDetail(c.no, state));
-      add(card, photo, el('p', 'card__short', c.short));
+      const brand = add(el('p', 'card__brand'), el('span', 'card__no', c.no), c.brand || '');
+      add(card, photo, brand, el('p', 'card__name', itemName(c)));
       if (c.color) card.append(el('p', 'card__color', c.color));
-      add(card, el('p', 'card__catch', c.catch), more, voteButton(c, state));
+      add(card, el('span', 'card__gap'), more, voteButton(c, state));
       $('cards').append(card);
     });
   }
@@ -287,8 +291,7 @@
     $('winners').textContent = shop.lottery.winners;
     shop.candidates.forEach((c) => {
       const li = tint(el('li'), c.no);
-      if (c.imgs[0]) li.append(picture(c, 0, ''));
-      else li.textContent = c.no;
+      li.append(add(el('span', 'lot__ph'), picture(c, 0, '')), el('span', 'lot__nm', c.short));
       $('lotThumbs').append(li);
     });
   }

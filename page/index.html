@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>babuuu. 3周年記念 推しアイテム総選挙</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+JP:wght@400..700&display=swap">
-<link rel="stylesheet" href="style.css?v=xmas8">
-<link rel="stylesheet" href="xmas.css?v=xmas8">
+<link rel="stylesheet" href="style.css?v=xmas9">
+<link rel="stylesheet" href="xmas.css?v=xmas10">
 </head>
 <body>
 
@@ -21,8 +21,8 @@
     <nav class="guide">
       <a href="#tally"><span>1</span>途中経過・結果</a>
       <a href="#how"><span>2</span>投票のしかた</a>
-      <a href="#cands"><span>3</span>エントリー12商品</a>
-      <a href="#lot"><span>4</span>連動企画 抽選でプレゼント</a>
+      <a href="#lot"><span>3</span>連動企画 抽選でプレゼント</a>
+      <a href="#cands"><span>4</span>エントリー12商品</a>
       <a href="#sched"><span>5</span>日程・ご注意</a>
     </nav>
     <a class="side__back js-anniv" href="#">3周年記念キャンペーン会場へ</a>
@@ -85,6 +85,31 @@
       <p class="how__note" id="howNote"></p>
     </section>
 
+    <section class="lot" id="lot">
+      <div class="lot__in">
+        <p class="lot__kicker"><span>さらに連動企画！</span></p>
+        <h2 class="lot__title"><span class="lot__s">エントリー商品が当たる</span><span class="lot__big">抽選で</span><span class="lot__big lot__big--p">プレゼント！</span></h2>
+        <div class="lot__prize">
+          <p class="lot__num"><span class="nw">12商品を各<b>1</b>名様</span> <span class="nw">合計<b class="lot__n12" id="winners"></b>名様に</span></p>
+          <ul class="lot__thumbs" id="lotThumbs"></ul>
+        </div>
+        <div class="lot__card">
+          <p class="lot__card-h">対象期間</p>
+          <p class="lot__term" id="lotTerm"></p>
+          <ul class="lot__flow">
+            <li><span class="nw">期間中に当店で</span><span class="nw">お買い上げ</span></li>
+            <li>自動で<span class="nw">エントリー</span></li>
+            <li class="is-hit">抽選で<span class="nw">当たる!</span></li>
+          </ul>
+          <p class="lot__auto">応募の手続きはいりません</p>
+        </div>
+        <div class="lot__nudge">
+          <p class="lot__nudge-t"><span class="nw">ぜひ推しアイテム総選挙への</span><span class="nw">投票もお願いします♪</span></p>
+          <a class="lot__btn" href="#cands">エントリー商品を見る</a>
+        </div>
+      </div>
+    </section>
+
     <section class="sec cands" id="cands">
       <div class="cands__head">
         <i class="spot spot--l" aria-hidden="true"></i><i class="spot spot--r" aria-hidden="true"></i>
@@ -94,24 +119,6 @@
         <p class="sec__lead">「詳しく見る」で紹介をチェック</p>
       </div>
       <div class="cards" id="cards"></div>
-    </section>
-
-    <section class="lot" id="lot">
-      <div class="lot__in">
-        <p class="lot__kicker"><span>さらに連動企画！</span></p>
-        <h2 class="lot__title"><span class="lot__s">エントリー商品が当たる</span><span class="lot__big">抽選で</span><span class="lot__big lot__big--p">プレゼント！</span></h2>
-        <p class="lot__num">12商品を各<b>1</b>名様<br>合計<b class="lot__n12" id="winners"></b>名様に</p>
-        <ul class="lot__thumbs" id="lotThumbs" aria-hidden="true"></ul>
-        <div class="lot__card">
-          <p class="lot__who"><span class="nw">期間中に当店で</span><span class="nw">お買い上げの方の中から</span><b class="lot__hit">抽選で当たる!</b></p>
-          <p class="lot__term" id="lotTerm"></p>
-          <p class="lot__auto">応募の手続きはいりません</p>
-        </div>
-        <div class="lot__nudge">
-          <p class="lot__nudge-t"><span class="nw">ぜひ推しアイテム総選挙への</span><span class="nw">投票もお願いします♪</span></p>
-          <a class="lot__btn" href="#cands">エントリー商品を見る</a>
-        </div>
-      </div>
     </section>
 
     <section class="sec back js-anniv-wrap">
@@ -141,9 +148,9 @@
   <div class="detail__body" id="detailBody"></div>
 </dialog>
 
-<script src="shop-data.js?v=xmas12"></script>
+<script src="shop-data.js?v=xmas13"></script>
 <script src="result.js"></script>
-<script src="app.js?v=xmas11"></script>
-<script src="fun.js?v=xmas8"></script>
+<script src="app.js?v=xmas12"></script>
+<script src="fun.js?v=xmas9"></script>
 </body>
 </html>

@@ -197,3 +197,53 @@
 .lot__nudge-t{line-height:1.6}
 @media(max-width:560px){.lot__who{font-size:17px}.lot__hit{font-size:36px}}
 .nw{display:inline-block;white-space:nowrap}
+
+/* ===== 12/3 修正 ===== */
+/* カード：番号は写真に重ねない。ブランド名／商品名／カラー名の順 */
+.card__brand{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;line-height:1.4;color:#7A8086;font-weight:500}
+.card__no{position:static;flex:none;min-width:30px;height:30px;padding:0 4px;border-radius:999px;font-size:17px}
+.card__name{font-weight:600;font-size:17px;line-height:1.45;margin-top:4px}
+.card__color{margin-top:2px}
+.card__gap{flex:1;min-height:12px}
+.detail__brand{margin-left:12px;font:500 15px/1 var(--goth);color:#7A8086;letter-spacing:.04em}
+.mini button{display:flex;flex-direction:column;aspect-ratio:auto;background:#fff}
+.mini__img{display:block;aspect-ratio:1;background:var(--cl)}
+.mini b{position:static;min-width:0;height:22px;font-size:14px}
+@media(max-width:560px){
+  .card__brand{gap:6px;margin-top:8px}
+  .card__no{min-width:26px;height:26px;font-size:15px}
+  .card__name{font-size:15px}
+}
+
+/* 抽選でプレゼント：賞品ボード＋チケット */
+.lot{padding-bottom:64px}
+.lot__hit{font-weight:700}
+.lot__prize{max-width:620px;margin:26px auto 0;padding:0 16px 22px;background:var(--cream);color:var(--ink);border-radius:24px;box-shadow:0 0 0 4px var(--gold),0 14px 28px rgba(0,0,0,.25)}
+.lot__num{display:block;margin:0 -16px;padding:14px 12px;background:var(--gold);border-radius:22px 22px 0 0;font-size:24px}
+.lot__num b{color:var(--xred)}
+.lot__thumbs{grid-template-columns:repeat(4,1fr);gap:12px;max-width:none;margin:18px 0 0}
+.lot__thumbs li{display:flex;flex-direction:column;align-items:stretch;place-items:stretch;aspect-ratio:auto;background:none;box-shadow:none;border-radius:0;overflow:visible}
+.lot__ph{display:block;aspect-ratio:1;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px var(--gold-l)}
+.lot__ph img{width:100%;height:100%;object-fit:contain;display:block}
+.lot__nm{margin-top:6px;font-weight:600;font-size:14px;line-height:1.35;color:var(--ink)}
+.lot__card{position:relative;max-width:620px;margin-top:28px;padding:22px 18px 24px;border-radius:20px}
+.lot__card::before,.lot__card::after{content:"";position:absolute;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--xred)}
+.lot__card::before{left:-14px}
+.lot__card::after{right:-14px}
+.lot__card-h{display:inline-block;padding:3px 18px;border:1px solid rgba(255,255,255,.6);border-radius:999px;font-weight:600;font-size:15px;letter-spacing:.1em}
+.lot__term{margin-top:8px}
+.lot__flow{list-style:none;padding:16px 0 0;margin:16px 4px 0;border-top:2px dashed rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;gap:28px}
+.lot__flow li{position:relative;flex:1;max-width:160px;font-weight:600;font-size:17px;line-height:1.45}
+.lot__flow li+li::before{content:"";position:absolute;left:-21px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:11px solid var(--gold)}
+.lot__flow .is-hit{color:var(--gold);font-size:22px;font-weight:700}
+.lot__nudge{max-width:620px}
+@media(max-width:560px){
+  .lot__prize{margin-top:22px;padding:0 10px 16px;border-radius:20px}
+  .lot__num{margin:0 -10px;font-size:19px;padding:12px 8px;border-radius:18px 18px 0 0}
+  .lot__thumbs{grid-template-columns:repeat(3,1fr);gap:10px 8px}
+  .lot__card{padding:18px 14px 20px}
+  .lot__flow{gap:22px}
+  .lot__flow li{font-size:15px}
+  .lot__flow li+li::before{left:-17px;border-width:7px;border-left-width:9px;margin-top:-7px}
+  .lot__flow .is-hit{font-size:18px}
+}
