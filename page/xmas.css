@@ -247,3 +247,4 @@
   .lot__flow li+li::before{left:-17px;border-width:7px;border-left-width:9px;margin-top:-7px}
   .lot__flow .is-hit{font-size:18px}
 }
+.lot__mail{margin-top:12px;font-size:15px;line-height:1.6}

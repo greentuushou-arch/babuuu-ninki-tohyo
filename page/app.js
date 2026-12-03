@@ -65,7 +65,7 @@
     if (!shop.demo || !['mid', 'final'].includes(phase)) return null;
     const order = [5, 2, 11, 8, 1, 3, 12, 4, 6, 7, 9, 10];
     const shown = Math.min(Number(query.get('n')) || order.length, order.length); // &n=1 で1位だけ入れた状態を確認
-    return { phase, updated: phase === 'final' ? '12/26 12:00' : '12/14 12:00', rows: order.slice(0, shown).map((no, i) => ({ no, rank: i + 1 })) };
+    return { phase, updated: phase === 'final' ? '12/28 12:00' : '12/14 12:00', rows: order.slice(0, shown).map((no, i) => ({ no, rank: i + 1 })) };
   }
   function votingState(result) {
     if (result.phase === 'final') return STATES.final;
@@ -156,6 +156,7 @@
     $('go').href = state.to;
     const couponNote = '投票すると' + jst(shop.coupon.start).md + '〜' + jst(shop.coupon.end).md + 'に店内で使えるクーポンを獲得できます';
     $('fvCoupon').textContent = couponNote;
+    $('noteCoupon').textContent = couponNote + '。';
     $('howNote').textContent = couponNote + '。';
     const flags = document.querySelector('.flags');
     for (let i = 0; i < FLAG_COUNT; i++) {
@@ -300,7 +301,7 @@
     const steps = [
       ['投票スタート', shop.vote.start],
       ['投票しめきり', shop.vote.end],
-      ['結果発表', shop.vote.finalDate, 'ごろ']
+      ['結果発表', shop.vote.finalDate]
     ];
     steps.forEach(([label, iso, tail]) => $('schedList').append(add(el('li'), el('span', '', label), dateNode(iso, tail))));
   }
