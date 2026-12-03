@@ -1,6 +1,6 @@
 /* babuuu. 3周年記念 推しアイテム総選挙。【仮】と書いた値は先方確認後に差し替える */
 window.SHOP_DATA = {
-  demo: true, // 本番は false（「見本データ」の帯と確認用の切り替えが消える）
+  demo: false, // 本番は false（「見本データ」の帯と確認用の切り替えが消える）
   shopName: 'babuuu.',
   anniversaryUrl: 'https://www.rakuten.ne.jp/gold/babuuu/c/babykids/babuuu-3rd/', // 3周年記念キャンペーン会場
   vote: {
