@@ -65,7 +65,7 @@
     if (!shop.demo || !['mid', 'final'].includes(phase)) return null;
     const order = [5, 2, 11, 8, 1, 3, 12, 4, 6, 7, 9, 10];
     const shown = Math.min(Number(query.get('n')) || order.length, order.length); // &n=1 で1位だけ入れた状態を確認
-    return { phase, updated: phase === 'final' ? '12/28 12:00' : '12/14 12:00', rows: order.slice(0, shown).map((no, i) => ({ no, rank: i + 1 })) };
+    return { phase, updated: phase === 'final' ? '1/5 12:00' : '12/14 12:00', rows: order.slice(0, shown).map((no, i) => ({ no, rank: i + 1 })) };
   }
   function votingState(result) {
     if (result.phase === 'final') return STATES.final;
