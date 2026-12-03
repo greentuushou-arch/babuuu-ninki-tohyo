@@ -173,7 +173,7 @@ window.SHOP_DATA = {
       "お部屋を彩るやさしいパステルカラー"
     ],
     "imgs": [
-      "images/8_mintcream.jpg"
+      "images/8_mintcream.jpg?v=2"
     ],
     "couponUrl": "https://coupon.rakuten.co.jp/getCoupon?getkey=RE1MUC1ZNENZLUdKSFItVFBMQg--&rt=&rd=https://search.rakuten.co.jp/search/mall/%E3%83%99%E3%83%93%E3%83%BC%E7%94%A8%E5%93%81/%3Fl-id=shoptop_shopmenu_search_bar%26sid=422856",
     "itemUrl": "https://item.rakuten.co.jp/babuuu/bgoods-00326/"
